@@ -187,6 +187,18 @@ export function markdownToHtml(markdown) {
       continue;
     }
 
+    // 独立图片行 ![caption](url) -> 渲染为带图题的 figure
+    const figureMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (figureMatch) {
+      const caption = figureMatch[1].trim();
+      const src = escapeHtml(figureMatch[2].trim());
+      const alt = escapeHtml(caption);
+      const figcaption = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '';
+      blocks.push(`<figure><img src="${src}" alt="${alt}" loading="lazy">${figcaption}</figure>`);
+      i++;
+      continue;
+    }
+
     // 普通段落
     const paraLines = [];
     while (
@@ -197,7 +209,8 @@ export function markdownToHtml(markdown) {
       !lines[i].trimStart().startsWith('>') &&
       !/^\s*[-*]\s+/.test(lines[i]) &&
       !/^\s*\d+\.\s+/.test(lines[i]) &&
-      !/^(\s*[-*_]){3,}\s*$/.test(lines[i])
+      !/^(\s*[-*_]){3,}\s*$/.test(lines[i]) &&
+      !/^!\[([^\]]*)\]\(([^)]+)\)$/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());
       i++;
