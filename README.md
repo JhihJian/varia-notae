@@ -5,6 +5,7 @@
 ## 目录结构
 
 - `content/`：存放 Markdown 笔记源文件。以下划线 `_` 开头的文件或 `draft: true` 不会发布。
+- `WRITING.md`：文章写作规范（极简、闭环、不清晰之处留空）。
 - `src/`：零依赖构建器（`build.mjs`）、Markdown 解析器（`markdown.mjs`）、页面模板（`template.mjs`）、样式（`style.css`）与预览服务（`server.mjs`）。
 - `dist/`：生成的纯静态站点输出。
 
