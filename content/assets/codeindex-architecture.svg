@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340">
+  <style>
+    :root { --fg: #111111; --muted: #777777; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="680" height="340" />
+
+  <!-- 图题 -->
+  <text x="24" y="26" class="muted">ARCHITECTURE / CodeIndex 分层按需计算与快照绑定架构</text>
+
+  <!-- 左侧：建库期 (纯语法 + 不可变快照) -->
+  <rect x="24" y="52" width="184" height="218" class="box" />
+  <text x="36" y="74" class="label">1. 构建期 (纯语法)</text>
+  <text x="36" y="96" class="muted">• TS AST / Python 3.14+</text>
+  <text x="36" y="114" class="muted">• Ctags 5.9 + 块区间</text>
+  <text x="36" y="132" class="muted">• SQLite + FTS5 全文</text>
+  <text x="36" y="150" class="muted">• ursi-id 拓扑坐标</text>
+  <line x1="36" y1="172" x2="196" y2="172" class="arrow-dashed" />
+  <text x="36" y="194" class="label">不可变内容快照</text>
+  <text x="36" y="214" class="muted">SHA-256 源码 blob</text>
+  <text x="36" y="232" class="muted">绑定 snapshotId</text>
+  <text x="36" y="250" class="muted">不依赖预构建产物</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="208" y1="160" x2="246" y2="160" class="arrow" />
+  <polyline points="240,156 246,160 240,164" class="arrow" />
+
+  <!-- 中间：查询期快速路径 -->
+  <rect x="248" y="52" width="194" height="218" class="box" />
+  <text x="260" y="74" class="label">2. 查询期 (确定性检索)</text>
+  <text x="260" y="98" class="muted">• query / outline / slice</text>
+  <text x="260" y="116" class="muted">• ranges / ranges-batch</text>
+  <text x="260" y="134" class="muted">• rankContext 三路融合</text>
+  <line x1="260" y1="154" x2="430" y2="154" class="arrow-dashed" />
+  <text x="260" y="176" class="label">批内复用与边界审计</text>
+  <text x="260" y="196" class="muted">• 源码 / 符号 / 原生缓存</text>
+  <text x="260" y="214" class="muted">• unresolved 显式保留</text>
+  <text x="260" y="232" class="muted">• timing.phases 计量</text>
+  <text x="260" y="250" class="muted">• 绑定路径/行号/字节范围</text>
+
+  <!-- 箭头 2 -> 3 (按需升级) -->
+  <line x1="442" y1="112" x2="480" y2="112" class="arrow" />
+  <polyline points="474,108 480,112 474,116" class="arrow" />
+  <text x="446" y="102" class="muted">按需</text>
+
+  <!-- 右侧：按需语义升级 -->
+  <rect x="482" y="52" width="174" height="120" class="box-dashed" />
+  <text x="494" y="74" class="label">3. 按需语义升级</text>
+  <text x="494" y="96" class="muted">• 局部 ts.Program</text>
+  <text x="494" y="114" class="muted">• 虚拟快照 CompilerHost</text>
+  <text x="494" y="132" class="muted">• Cscope 15.9 交叉引用</text>
+  <text x="494" y="150" class="muted">• 跳过 .d.ts / TS6305</text>
+
+  <!-- 反馈回流箭头 3 -> 2 -->
+  <polyline points="569,172 569,216 442,216" class="arrow-dashed" />
+  <polyline points="448,212 442,216 448,220" class="arrow-dashed" />
+  <text x="454" y="208" class="muted">消歧边继续 BFS</text>
+
+  <!-- 底部汇总 -->
+  <text x="24" y="312" class="muted">核心取舍：重解析后置到查询期按需触发，构建期保持纯语法低内存吞吐与快照不可变性</text>
+</svg>
