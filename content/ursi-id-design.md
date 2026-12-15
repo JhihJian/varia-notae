@@ -48,9 +48,7 @@ tags: [rust, data-structure, ursi-flow]
 
 - **新根（无关系）**：取 `used_ids` 中最大 `root + 1`；集合为空时返回 `"1"`。
 - **同类（`Congener { target }`）**：在 `target.stem` 下查找已占用的最大小写字母 `cong`，取下一位（首次为 `'a'`）。超过 `'z'` 时返回 `E_CONGENER_EXHAUSTED`。
-- **相邻（`Adjacent { target }`）**：
-  - 若 `target` 为纯数字主干（`adj` 为空），优先检查 `root + 1` 是否未被占用，未占用则直接分配该整数；
-  - 否则在 `target.stem` 长度加 1 的直接子主干中查找最大末位大写字母，取下一位（首次为 `'A'`）。`adj` 深度已达 2 时返回 `E_ADJACENT_DEPTH_EXCEEDED`；超过 `'Z'` 时返回 `E_ADJACENT_EXHAUSTED`。
+- **相邻（`Adjacent { target }`）**：在 `target.stem` 长度加 1 的直接子主干中查找最大末位大写字母，取下一位（首次为 `'A'`）。`adj` 深度已达 2 时返回 `E_ADJACENT_DEPTH_EXCEEDED`；超过 `'Z'` 时返回 `E_ADJACENT_EXHAUSTED`。
 
 ## O(1) 邻域检索
 
