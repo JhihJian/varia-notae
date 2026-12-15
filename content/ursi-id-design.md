@@ -64,7 +64,7 @@ tags: [rust, data-structure, ursi-flow]
 
 单次调用扣除自身与同类去重后的查询次数恒定不超过 107 次。包内提供 `CountingLookup` 包装器用于在单元测试中直接断言这一查询上界。在空间视图中，这等价于以目标编号为中心取一个半径为 1 跳的局部邻域球，其覆盖点数由字母表大小（26）与单跳步长（1）锁死，不随主轴增长而膨胀。
 
-![neighbors("32F") 的单跳邻域检索边界](../../assets/ursi-id-neighbors.svg)
+![32F 的全部理论 1-hop 邻域与同类点](../../assets/ursi-id-neighbors.svg)
 
 ## 边界与取舍
 
