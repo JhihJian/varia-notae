@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300">
+  <style>
+    :root { --fg: #111111; --muted: #777777; --line: #d0d0d0; --bg: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    text.node { font-size: 12px; }
+    .edge { stroke: var(--fg); stroke-width: 1.1; fill: none; }
+    .edge-out { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .ball { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+    .dot-solid { fill: var(--fg); }
+    .dot-center { fill: var(--bg); stroke: var(--fg); stroke-width: 2.2; }
+    .dot-out { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
+  </style>
+
+  <rect class="bg" width="680" height="300" />
+
+  <!-- 图题 -->
+  <text x="24" y="28" class="muted">1-HOP BALL / neighbors("32F") 检索边界 (≤ 107 次哈希查询)</text>
+
+  <!-- 1-hop 邻域虚线包络 -->
+  <ellipse cx="340" cy="156" rx="220" ry="104" class="ball" />
+  <text x="488" y="68" class="muted">1-hop 邻域球</text>
+
+  <!-- 环外对照节点 -->
+  <line x1="76" y1="226" x2="170" y2="226" class="edge-out" />
+  <circle cx="76" cy="226" r="3" class="dot-out" />
+  <text x="68" y="248" class="muted">30 (环外)</text>
+
+  <line x1="510" y1="226" x2="604" y2="226" class="edge-out" />
+  <circle cx="604" cy="226" r="3" class="dot-out" />
+  <text x="580" y="248" class="muted">34 (环外)</text>
+
+  <line x1="340" y1="84" x2="340" y2="44" class="edge-out" />
+  <circle cx="340" cy="44" r="3" class="dot-out" />
+  <text x="350" y="48" class="muted">32FAA (2-hop 环外)</text>
+
+  <!-- 环内连接线 -->
+  <!-- 主轴 root±1 -->
+  <line x1="170" y1="226" x2="340" y2="226" class="edge" />
+  <line x1="340" y1="226" x2="510" y2="226" class="edge" />
+  <!-- 32 -> 32F (父) -->
+  <line x1="340" y1="226" x2="340" y2="156" class="edge" />
+  <!-- 32F -> 32FA (子) -->
+  <line x1="340" y1="156" x2="340" y2="84" class="edge" />
+  <!-- 32F <-> 32G (同级兄弟) -->
+  <line x1="340" y1="156" x2="210" y2="156" class="edge" />
+  <!-- 32F <-> 32Fa (同类) -->
+  <line x1="340" y1="156" x2="470" y2="156" class="edge" />
+
+  <!-- 环内节点 -->
+  <!-- 31, 32, 33 -->
+  <circle cx="170" cy="226" r="4" class="dot-solid" />
+  <text x="162" y="246" class="node">31</text>
+
+  <circle cx="340" cy="226" r="4" class="dot-solid" />
+  <text x="332" y="246" class="node">32</text>
+
+  <circle cx="510" cy="226" r="4" class="dot-solid" />
+  <text x="502" y="246" class="node">33</text>
+
+  <!-- 32G (adjacent sibling) -->
+  <circle cx="210" cy="156" r="4" class="dot-solid" />
+  <text x="172" y="144" class="node">32G (相邻兄弟)</text>
+
+  <!-- 32FA (adjacent child) -->
+  <circle cx="340" cy="84" r="4" class="dot-solid" />
+  <text x="352" y="88" class="node">32FA (相邻子干)</text>
+
+  <!-- 32Fa (congener) -->
+  <circle cx="470" cy="156" r="4" class="dot-solid" />
+  <text x="436" y="144" class="node">32Fa (同类)</text>
+
+  <!-- 中心节点 32F -->
+  <circle cx="340" cy="156" r="6" class="dot-center" />
+  <text x="352" y="172" class="label">32F (中心)</text>
+</svg>

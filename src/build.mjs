@@ -38,6 +38,12 @@ export function build() {
   // 复制样式表
   fs.copyFileSync(path.join(__dirname, 'style.css'), path.join(DIST_DIR, 'style.css'));
 
+  // 复制静态资源（如 SVG 图示）
+  const assetsSrc = path.join(CONTENT_DIR, 'assets');
+  if (fs.existsSync(assetsSrc)) {
+    fs.cpSync(assetsSrc, path.join(DIST_DIR, 'assets'), { recursive: true });
+  }
+
   const files = collectMarkdownFiles(CONTENT_DIR);
   const notes = [];
 
