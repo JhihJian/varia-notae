@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310">
+  <style>
+    :root { --fg: #111111; --muted: #777777; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    text.node { font-size: 11px; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .divider { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="680" height="310" />
+
+  <!-- 图题 -->
+  <text x="24" y="26" class="muted">CODEINDEX PIPELINE / 建库期拓扑压缩与查询期 O(1) 扩散</text>
+
+  <!-- 阶段分隔线 -->
+  <line x1="24" y1="168" x2="656" y2="168" class="divider" />
+  <text x="24" y="158" class="muted">INDEX TIME (建库期：多源图 → 短坐标)</text>
+  <text x="24" y="188" class="muted">QUERY TIME (查询期：O(1) 邻域还原 → 融合排序)</text>
+
+  <!-- 上半部分：建库期 -->
+  <rect x="24" y="50" width="176" height="86" class="box" />
+  <text x="36" y="70" class="label">多源耦合图</text>
+  <text x="36" y="88" class="muted">• 源码↔测试 / 继承 (3.0/2.5)</text>
+  <text x="36" y="104" class="muted">• Git 共变更 (4.0·r/√N)</text>
+  <text x="36" y="120" class="muted">• 稀有符号 / imports / 目录</text>
+
+  <line x1="200" y1="93" x2="234" y2="93" class="arrow" />
+  <polyline points="228,89 234,93 228,97" class="arrow" />
+
+  <rect x="236" y="50" width="194" height="86" class="box" />
+  <text x="248" y="70" class="label">社区聚簇与坐标分配</text>
+  <text x="248" y="88" class="muted">1. Label Propagation (6轮)</text>
+  <text x="248" y="104" class="muted">2. Hub → D，同源 → [a-z]</text>
+  <text x="248" y="120" class="muted">3. 前沿队列 → 一级 [A-Z]</text>
+
+  <line x1="430" y1="93" x2="464" y2="93" class="arrow" />
+  <polyline points="458,89 464,93 458,97" class="arrow" />
+
+  <rect x="466" y="58" width="190" height="70" class="box-dashed" />
+  <text x="480" y="82" class="label">SQLite file_topology</text>
+  <text x="480" y="102" class="muted">(file_id, ursi_id)</text>
+  <text x="480" y="118" class="muted">如 1, 1a, 1A .. 1Z</text>
+
+  <!-- 跨阶段连接：file_topology -> O(1) 查询 -->
+  <line x1="561" y1="128" x2="561" y2="206" class="arrow" />
+  <polyline points="557,200 561,206 565,200" class="arrow" />
+
+  <!-- 下半部分：查询期 -->
+  <rect x="24" y="208" width="166" height="76" class="box" />
+  <text x="36" y="228" class="label">种子与锚点</text>
+  <text x="36" y="246" class="muted">Top-8 (0.55·FTS +</text>
+  <text x="36" y="262" class="muted">0.45·Graph) + Anchors</text>
+
+  <line x1="190" y1="246" x2="224" y2="246" class="arrow" />
+  <polyline points="218,242 224,246 218,250" class="arrow" />
+
+  <rect x="226" y="208" width="204" height="76" class="box" />
+  <text x="238" y="228" class="label">O(1) 扩散 + 局部 PPR</text>
+  <text x="238" y="246" class="muted">ursiNeighbors(hops=2)</text>
+  <text x="238" y="262" class="muted">+ 20轮诱导子图 PPR</text>
+
+  <line x1="430" y1="246" x2="464" y2="246" class="arrow" />
+  <polyline points="458,242 464,246 458,250" class="arrow" />
+
+  <rect x="466" y="208" width="190" height="76" class="box" />
+  <text x="478" y="228" class="label">rankContext 融合</text>
+  <text x="478" y="246" class="muted">0.55·fts + 0.20·graph</text>
+  <text x="478" y="262" class="muted">+ 0.25·(0.5·ursi+0.5·ppr)</text>
+</svg>
