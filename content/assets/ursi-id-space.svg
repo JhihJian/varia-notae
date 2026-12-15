@@ -68,9 +68,8 @@
   <circle cx="380" cy="100" r="3" class="dot-hollow" />
   <text x="388" y="104" class="muted">... 32FZ</text>
 
-  <!-- 深度省略线 -->
-  <line x1="320" y1="100" x2="320" y2="62" class="dashed" />
-  <text x="330" y="70" class="muted">adj 递归分支</text>
+  <!-- 深度上限标注 -->
+  <text x="330" y="70" class="muted">adj 最大深度 2 (两位大写)</text>
 
   <!-- 3. 同类点簇 (cong: 32F 右侧不产生分叉的有限簇) -->
   <rect x="404" y="156" width="148" height="48" class="dashed" rx="4" />

@@ -23,27 +23,23 @@
   <rect class="bg" width="680" height="390" />
 
   <!-- 图题 -->
-  <text x="24" y="28" class="muted">1-HOP BALL / 32F 双层邻域：内圈同类 (26) &lt; 外圈相邻 (54)</text>
+  <text x="24" y="28" class="muted">1-HOP BALL / 32F 双层邻域：内圈同类 (26) &lt; 外圈相邻 (52)</text>
 
   <!-- 内圈 (同类等距环: rx=82, ry=46) 与 外圈 (相邻等距环: rx=185, ry=122) -->
   <ellipse cx="340" cy="200" rx="82" ry="46" class="ball-inner" />
   <ellipse cx="340" cy="200" rx="185" ry="122" class="ball-outer" />
   <text x="488" y="102" class="muted">外圈: 相邻边界</text>
 
-  <!-- 环外对照点 -->
-  <line x1="340" y1="78" x2="340" y2="44" class="edge-out" />
-  <circle cx="340" cy="44" r="3" class="dot-out" />
-  <text x="350" y="48" class="muted">32FAA (环外)</text>
+  <!-- 环外对照点 (通过父节点 32 间接可达或更深层) -->
+  <line x1="340" y1="322" x2="210" y2="322" class="edge-out" />
+  <circle cx="210" cy="322" r="3" class="dot-out" />
+  <text x="148" y="326" class="muted">31 (环外)</text>
 
-  <line x1="188" y1="270" x2="112" y2="304" class="edge-out" />
-  <circle cx="112" cy="304" r="3" class="dot-out" />
-  <text x="52" y="322" class="muted">30 (环外)</text>
+  <line x1="340" y1="322" x2="470" y2="322" class="edge-out" />
+  <circle cx="470" cy="322" r="3" class="dot-out" />
+  <text x="480" y="326" class="muted">33 (环外)</text>
 
-  <line x1="492" y1="270" x2="568" y2="304" class="edge-out" />
-  <circle cx="568" cy="304" r="3" class="dot-out" />
-  <text x="558" y="322" class="muted">34 (环外)</text>
-
-  <!-- 内圈弧段: 32Fa .. 32Fz (26 个同类，距离最近) -->
+  <!-- 内圈弧段: 32Fa .. 32Fz (26 个同类) -->
   <line x1="340" y1="200" x2="403" y2="170" class="edge-fan" />
   <line x1="340" y1="200" x2="422" y2="200" class="edge" />
   <line x1="340" y1="200" x2="403" y2="230" class="edge-fan" />
@@ -66,7 +62,7 @@
   <circle cx="340" cy="78" r="3.2" class="dot-solid" />
   <circle cx="369" cy="80" r="2.8" class="dot-solid" />
   <circle cx="397" cy="84" r="3.2" class="dot-solid" />
-  <text x="272" y="66" class="node">32FA .. 32FZ (26 个子主干)</text>
+  <text x="272" y="62" class="node">32FA .. 32FZ (26 个子主干)</text>
 
   <!-- 外圈 2: 左上弧段 32A..32E, 32G..32Z (25 个相邻兄弟) -->
   <line x1="340" y1="200" x2="221" y2="107" class="edge-fan" />
@@ -81,23 +77,15 @@
   <text x="18" y="124" class="node">32A..32E, 32G..32Z</text>
   <text x="18" y="140" class="muted">(25 个相邻兄弟)</text>
 
-  <!-- 外圈 3: 下半部分 3 个单点 (31, 32, 33) -->
-  <line x1="340" y1="200" x2="188" y2="270" class="edge" />
-  <circle cx="188" cy="270" r="4" class="dot-solid" />
-  <text x="86" y="274" class="node">31 (相邻根 -1)</text>
-
+  <!-- 外圈 3: 底部父主干 32 -->
   <line x1="340" y1="200" x2="340" y2="322" class="edge" />
   <circle cx="340" cy="322" r="4" class="dot-solid" />
-  <text x="298" y="342" class="node">32 (父主干)</text>
-
-  <line x1="340" y1="200" x2="492" y2="270" class="edge" />
-  <circle cx="492" cy="270" r="4" class="dot-solid" />
-  <text x="504" y="274" class="node">33 (相邻根 +1)</text>
+  <text x="298" y="344" class="node">32 (父主干)</text>
 
   <!-- 中心节点 32F -->
   <circle cx="340" cy="200" r="6" class="dot-center" />
   <text x="274" y="204" class="label">32F (中心)</text>
 
   <!-- 底部统计注记 -->
-  <text x="24" y="372" class="muted">全集统计：内圈同类 26 + 外圈相邻 54 (根±1 共 2 + 父主干 1 + 子主干 26 + 兄弟 25) = 80 个</text>
+  <text x="24" y="372" class="muted">全集统计：内圈同类 26 + 外圈相邻 52 (父主干 1 + 子主干 26 + 兄弟 25) = 78 个</text>
 </svg>
