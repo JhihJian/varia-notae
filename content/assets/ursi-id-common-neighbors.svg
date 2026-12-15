@@ -9,101 +9,90 @@
     text.muted { fill: var(--muted); font-size: 11px; }
     text.label { font-size: 12px; font-weight: 600; }
     text.node { font-size: 12px; }
-    .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+    .circle-outer { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+    .circle-inner { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
     .edge-common { stroke: var(--fg); stroke-width: 1.8; fill: none; }
     .edge-single { stroke: var(--muted); stroke-width: 1; fill: none; }
-    .edge-cong { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .edge-fan { stroke: var(--muted); stroke-width: 0.8; fill: none; }
+    .arc-band { stroke: var(--fg); stroke-width: 3; fill: none; }
     .dot-solid { fill: var(--fg); }
     .dot-focus { fill: var(--bg); stroke: var(--fg); stroke-width: 2.2; }
-    .dot-common-ring { fill: none; stroke: var(--fg); stroke-width: 1.2; }
-    .dot-muted { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
+    .dot-common-ring { fill: none; stroke: var(--fg); stroke-width: 1.4; }
   </style>
 
   <rect class="bg" width="680" height="370" />
 
   <!-- 图题 -->
-  <text x="24" y="28" class="muted">COMMON NEIGHBORS / 焦点 2 与 2BA 的相邻及共同相邻 ({2B})</text>
+  <text x="24" y="28" class="muted">TANGENT NEIGHBORHOODS / 2 与 2BA 的 1-hop 邻域圆外切于唯一共同相邻点 2B</text>
 
-  <!-- 坐标系底线：正整数横轴 + 深度标尺 -->
-  <line x1="48" y1="285" x2="635" y2="285" class="axis" />
-  <polyline points="628,281 635,285 628,289" class="axis" />
-  <text x="642" y="289" class="muted">root</text>
+  <!-- 左圆：2 的 1-hop 邻域 (圆心 195,190; R=115) -->
+  <circle cx="195" cy="190" r="115" class="circle-outer" />
+  <circle cx="195" cy="190" r="42" class="circle-inner" />
 
-  <text x="20" y="289" class="muted">d=0</text>
-  <text x="20" y="199" class="muted">d=1</text>
-  <text x="20" y="89" class="muted">d=2</text>
+  <!-- 右圆：2BA 的 1-hop 邻域 (圆心 425,190; R=115) -->
+  <circle cx="425" cy="190" r="115" class="circle-outer" />
+  <circle cx="425" cy="190" r="42" class="circle-inner" />
 
-  <!-- 1. 独占相邻边 (细灰线) -->
-  <!-- 焦点 2 的独占相邻: 1, 3, 2A, 2C -->
-  <line x1="260" y1="285" x2="100" y2="285" class="edge-single" />
-  <line x1="260" y1="285" x2="460" y2="285" class="edge-single" />
-  <line x1="260" y1="285" x2="180" y2="195" class="edge-single" />
-  <line x1="260" y1="285" x2="350" y2="195" class="edge-single" />
-  <!-- 焦点 2BA 的独占相邻: 2BB -->
-  <line x1="290" y1="85" x2="380" y2="85" class="edge-single" />
+  <!-- 左圆内部连线 -->
+  <!-- 2 -> 1 (180°), 2 -> 3 (90°) -->
+  <line x1="195" y1="190" x2="80" y2="190" class="edge-single" />
+  <line x1="195" y1="190" x2="195" y2="305" class="edge-single" />
+  <!-- 2 -> 2A,2C..2Z 弧段 (-135° ~ -45°) -->
+  <line x1="195" y1="190" x2="114" y2="109" class="edge-fan" />
+  <line x1="195" y1="190" x2="195" y2="75" class="edge-single" />
+  <line x1="195" y1="190" x2="276" y2="109" class="edge-fan" />
+  <path d="M 114 109 A 115 115 0 0 1 276 109" class="arc-band" />
+  <circle cx="114" cy="109" r="3.2" class="dot-solid" />
+  <circle cx="152" cy="83" r="2.8" class="dot-solid" />
+  <circle cx="195" cy="75" r="3.2" class="dot-solid" />
+  <circle cx="238" cy="83" r="2.8" class="dot-solid" />
+  <circle cx="276" cy="109" r="3.2" class="dot-solid" />
+  <text x="122" y="60" class="node">2A, 2C..2Z (25 个)</text>
 
-  <!-- 2. 同类关系边 (虚线) -->
-  <line x1="260" y1="285" x2="305" y2="255" class="edge-cong" />
-  <line x1="260" y1="185" x2="215" y2="155" class="edge-cong" />
+  <!-- 左圆单点 1, 3 -->
+  <circle cx="80" cy="190" r="4" class="dot-solid" />
+  <text x="60" y="194" class="node">1</text>
 
-  <!-- 3. 共同相邻边 (加粗黑线): 2 与 2BA 仅通过 2B 桥接 -->
-  <line x1="260" y1="285" x2="260" y2="185" class="edge-common" />
-  <line x1="290" y1="85" x2="260" y2="185" class="edge-common" />
+  <circle cx="195" cy="305" r="4" class="dot-solid" />
+  <text x="191" y="325" class="node">3</text>
 
-  <!-- 节点绘制 -->
-  <!-- 共同相邻节点: 2B (双圈高亮) -->
-  <circle cx="260" cy="185" r="8" class="dot-common-ring" />
-  <circle cx="260" cy="185" r="4" class="dot-solid" />
-  <text x="272" y="182" class="label">2B (共同相邻)</text>
+  <!-- 左圆内圈同类注记 -->
+  <text x="164" y="246" class="muted">2a..2z (26)</text>
 
-  <!-- 焦点节点: 2 与 2BA -->
-  <circle cx="260" cy="285" r="6" class="dot-focus" />
-  <text x="256" y="310" class="label">2 (焦点 A)</text>
+  <!-- 右圆内部连线 -->
+  <!-- 2BA -> 2BB..2BZ 弧段 (-55° ~ +55°) -->
+  <line x1="425" y1="190" x2="491" y2="96" class="edge-fan" />
+  <line x1="425" y1="190" x2="540" y2="190" class="edge-single" />
+  <line x1="425" y1="190" x2="491" y2="284" class="edge-fan" />
+  <path d="M 491 96 A 115 115 0 0 1 491 284" class="arc-band" />
+  <circle cx="491" cy="96" r="3.2" class="dot-solid" />
+  <circle cx="524" cy="132" r="2.8" class="dot-solid" />
+  <circle cx="540" cy="190" r="3.2" class="dot-solid" />
+  <circle cx="524" cy="248" r="2.8" class="dot-solid" />
+  <circle cx="491" cy="284" r="3.2" class="dot-solid" />
+  <text x="550" y="186" class="node">2BB .. 2BZ</text>
+  <text x="550" y="202" class="muted">(25 个兄弟)</text>
 
-  <circle cx="290" cy="85" r="6" class="dot-focus" />
-  <text x="268" y="68" class="label">2BA (焦点 B)</text>
+  <!-- 右圆内圈同类注记 -->
+  <text x="388" y="246" class="muted">2BAa..2BAz (26)</text>
 
-  <!-- 独占相邻节点: 1, 3, 2A, 2C, 2BB -->
-  <circle cx="100" cy="285" r="3.5" class="dot-solid" />
-  <text x="96" y="310" class="node">1</text>
+  <!-- 共同相邻桥接边 (2 <-> 2B <-> 2BA) -->
+  <line x1="195" y1="190" x2="310" y2="190" class="edge-common" />
+  <line x1="425" y1="190" x2="310" y2="190" class="edge-common" />
 
-  <circle cx="460" cy="285" r="3.5" class="dot-solid" />
-  <text x="456" y="310" class="node">3</text>
+  <!-- 唯一相切点 2B (310, 190) -->
+  <circle cx="310" cy="190" r="8" class="dot-common-ring" />
+  <circle cx="310" cy="190" r="4" class="dot-solid" />
+  <text x="302" y="172" class="label">2B</text>
+  <text x="282" y="216" class="muted">(唯一相切点)</text>
 
-  <circle cx="180" cy="195" r="3.5" class="dot-solid" />
-  <text x="156" y="198" class="node">2A</text>
+  <!-- 两个圆心焦点 -->
+  <circle cx="195" cy="190" r="6" class="dot-focus" />
+  <text x="166" y="178" class="label">2</text>
 
-  <circle cx="350" cy="195" r="3.5" class="dot-solid" />
-  <text x="360" y="198" class="node">2C</text>
+  <circle cx="425" cy="190" r="6" class="dot-focus" />
+  <text x="414" y="178" class="label">2BA</text>
 
-  <circle cx="380" cy="85" r="3.5" class="dot-solid" />
-  <text x="390" y="89" class="node">2BB</text>
-
-  <!-- 同类节点: 2a, 2Ba -->
-  <circle cx="305" cy="255" r="3" class="dot-muted" />
-  <text x="313" y="259" class="muted">2a (同类)</text>
-
-  <circle cx="215" cy="155" r="3" class="dot-muted" />
-  <text x="166" y="159" class="muted">2Ba (同类)</text>
-
-  <!-- 背景普通节点: 4, 3A -->
-  <circle cx="590" cy="285" r="3.5" class="dot-muted" />
-  <text x="586" y="310" class="muted">4</text>
-
-  <circle cx="460" cy="185" r="3.5" class="dot-muted" />
-  <text x="470" y="189" class="muted">3A</text>
-
-  <!-- 底部图例 -->
-  <line x1="24" y1="348" x2="48" y2="348" class="edge-common" />
-  <text x="54" y="352" class="muted">共同相邻边</text>
-
-  <line x1="138" y1="348" x2="162" y2="348" class="edge-single" />
-  <text x="168" y="352" class="muted">单侧相邻边</text>
-
-  <line x1="252" y1="348" x2="276" y2="348" class="edge-cong" />
-  <text x="282" y="352" class="muted">同类绑定</text>
-
-  <circle cx="362" cy="348" r="6" class="dot-common-ring" />
-  <circle cx="362" cy="348" r="3" class="dot-solid" />
-  <text x="374" y="352" class="muted">共同相邻点 {2B}</text>
+  <!-- 底部汇总 -->
+  <text x="24" y="354" class="muted">左圆相邻 28 (1, 3, 2A..2Z) ∩ 右圆相邻 26 (2B, 2BB..2BZ) = {2B}</text>
 </svg>
