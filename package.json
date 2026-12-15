@@ -1,0 +1,11 @@
+{
+  "name": "varia-notae",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "极简黑白线条风格的个人计算机技术积累站",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/server.mjs"
+  }
+}
