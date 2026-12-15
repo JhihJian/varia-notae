@@ -28,9 +28,9 @@
   <!-- 上半部分：建库期 -->
   <rect x="24" y="50" width="176" height="86" class="box" />
   <text x="36" y="70" class="label">多源耦合图</text>
-  <text x="36" y="88" class="muted">• 源码↔测试 / 继承 (3.0/2.5)</text>
+  <text x="36" y="88" class="muted">• 继承 / imports (2.5)</text>
   <text x="36" y="104" class="muted">• Git 共变更 (4.0·r/√N)</text>
-  <text x="36" y="120" class="muted">• 稀有符号 / imports / 目录</text>
+  <text x="36" y="120" class="muted">• 稀有符号 / 目录 (1.5/0.25)</text>
 
   <line x1="200" y1="93" x2="234" y2="93" class="arrow" />
   <polyline points="228,89 234,93 228,97" class="arrow" />
@@ -38,7 +38,7 @@
   <rect x="236" y="50" width="194" height="86" class="box" />
   <text x="248" y="70" class="label">社区聚簇与坐标分配</text>
   <text x="248" y="88" class="muted">1. Label Propagation (6轮)</text>
-  <text x="248" y="104" class="muted">2. Hub → D，同源 → [a-z]</text>
+  <text x="248" y="104" class="muted">2. Hub → D，同源测试 → [a-z]</text>
   <text x="248" y="120" class="muted">3. 前沿队列 → 一级 [A-Z]</text>
 
   <line x1="430" y1="93" x2="464" y2="93" class="arrow" />
