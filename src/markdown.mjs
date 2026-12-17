@@ -67,6 +67,14 @@ function parseInline(text) {
     return `\u0000CODE${idx}\u0000`;
   });
 
+  // 行内公式占位，避免内部 * 等符号被解析为斜体
+  const mathSlots = [];
+  out = out.replace(/(?<!\\)\$([^$\n]+?)\$/g, (match) => {
+    const idx = mathSlots.length;
+    mathSlots.push(match);
+    return `\u0000MATH${idx}\u0000`;
+  });
+
   // 图片 ![alt](url)
   out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy">');
   // 链接 [text](url)
@@ -76,6 +84,7 @@ function parseInline(text) {
   // 斜体 *text*
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
+  out = out.replace(/\u0000MATH(\d+)\u0000/g, (_, idx) => mathSlots[Number(idx)]);
   out = out.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeSlots[Number(idx)]);
   return out;
 }
@@ -94,6 +103,25 @@ export function markdownToHtml(markdown) {
     // 空行跳过
     if (!line.trim()) {
       i++;
+      continue;
+    }
+
+    // 块级公式 $$ ... $$
+    if (line.trim().startsWith('$$')) {
+      const trimmed = line.trim();
+      if (trimmed.length > 4 && trimmed.endsWith('$$')) {
+        blocks.push(`<div class="math-block">${escapeHtml(trimmed)}</div>`);
+        i++;
+        continue;
+      }
+      const mathLines = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('$$')) {
+        mathLines.push(lines[i]);
+        i++;
+      }
+      i++; // 跳过结束 $$
+      blocks.push(`<div class="math-block">${escapeHtml(`$$\n${mathLines.join('\n')}\n$$`)}</div>`);
       continue;
     }
 
@@ -205,6 +233,7 @@ export function markdownToHtml(markdown) {
       i < lines.length &&
       lines[i].trim() &&
       !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('$$') &&
       !/^(#{1,6})\s+/.test(lines[i]) &&
       !lines[i].trimStart().startsWith('>') &&
       !/^\s*[-*]\s+/.test(lines[i]) &&

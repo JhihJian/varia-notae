@@ -315,3 +315,8 @@ a {
     gap: 4px;
   }
 }
+
+.math-block {
+  margin: 1.4em 0;
+  overflow-x: auto;
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-muted { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 4 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="680" height="230" />
+
+  <text x="24" y="26" class="muted">E2V CORE / 取证填表与确定性算分解耦</text>
+
+  <!-- Step 1: 预算内循环填表 -->
+  <rect x="24" y="52" width="260" height="106" class="box" />
+  <text x="38" y="74" class="label">1. 预算内循环填表（Agent）</text>
+  <text x="38" y="96" class="muted">• 按 service / library 切换入口</text>
+  <text x="38" y="114" class="muted">• 回答 8 题四维问卷 (Yes/No/NMI)</text>
+  <text x="38" y="132" class="muted">• 附带 path:Lstart-Lend 物理指针</text>
+  <text x="38" y="148" class="muted">• 无有效指针则强制退回 NMI</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="284" y1="105" x2="364" y2="105" class="arrow" />
+  <polyline points="358,101 364,105 358,109" class="arrow" />
+  <text x="292" y="96" class="muted">8 题状态</text>
+
+  <!-- Step 2: 确定性区间算分与分流 -->
+  <rect x="366" y="52" width="290" height="106" class="box" />
+  <text x="380" y="74" class="label">2. 确定性算分与分流（代码公式）</text>
+  <text x="380" y="96" class="muted">• NMI 只扩不确定度 U，不降 V_upper</text>
+  <text x="380" y="114" class="muted">• V_upper &lt; 0.28 → Tier 3（受限）</text>
+  <text x="380" y="132" class="muted">• U ≤ 0.30 且 V_lower ≥ 0.70 → Tier 1</text>
+  <text x="380" y="148" class="muted">• 其余未闭合 → Tier 2（动态/人工）</text>
+
+  <!-- 底部反馈循环 -->
+  <path d="M 510 158 L 510 192 L 154 192 L 154 158" class="arrow-muted" />
+  <polyline points="150,164 154,158 158,164" class="arrow-muted" />
+  <text x="218" y="209" class="muted">未闭合且调用数 &lt; 预算 B → 挑下一题继续查</text>
+</svg>

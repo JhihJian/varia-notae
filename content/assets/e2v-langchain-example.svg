@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    text.big { font-size: 13px; font-weight: 700; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+    .divider { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="310" />
+
+  <text x="24" y="26" class="muted">WORKED EXAMPLE / langchain CVE-2025-2828 (CVSS 10.0) · toolkit.py</text>
+
+  <!-- 左栏：修复前 (dad949eb) -->
+  <rect x="24" y="44" width="322" height="242" class="box" />
+  <text x="38" y="66" class="label">修复前快照 (dad949eb) · 6 次调用</text>
+  <line x1="38" y1="76" x2="332" y2="76" class="divider" />
+
+  <text x="38" y="96" class="muted">E (Reach) : L70-L78 get_tools 公开导出</text>
+  <text x="38" y="114" class="muted">A (Auth)  : L45-L53 函数体内无鉴权</text>
+  <text x="38" y="132" class="muted">C (Cfg)   : L45-L53 无默认关闭门控</text>
+  <text x="38" y="150" class="muted">S (San)   : 无参数清洗校验</text>
+
+  <line x1="38" y1="164" x2="332" y2="164" class="divider" />
+  <text x="38" y="184" class="label">区间与代入：</text>
+  <text x="38" y="204" class="muted">∏ u_d = 1.000 （无任何防护折减）</text>
+  <text x="38" y="222" class="muted">1/4 ∑ l_d = 0.863 （开放下界均值）</text>
+  <text x="38" y="242" class="muted">S(x) = 0.5 × 1.000 × (1 + 0.863) ≈ 0.932</text>
+  <text x="38" y="268" class="big">输出：0.937（含扰动）→ Tier 1 高危</text>
+
+  <!-- 中间对比箭头 -->
+  <line x1="346" y1="165" x2="372" y2="165" class="arrow" />
+  <polyline points="366,161 372,165 366,169" class="arrow" />
+
+  <!-- 右栏：修复后 (e188d4ec) -->
+  <rect x="374" y="44" width="322" height="242" class="box" />
+  <text x="388" y="66" class="label">修复后快照 (e188d4ec) · 4 次调用</text>
+  <line x1="388" y1="76" x2="682" y2="76" class="divider" />
+
+  <text x="388" y="96" class="muted">E (Reach) : L70-L78 仍为公开导出</text>
+  <text x="388" y="114" class="muted">A (Auth)  : 无鉴权</text>
+  <text x="388" y="132" class="label">C (Cfg)   : L42-L46 allow_dangerous=False</text>
+  <text x="388" y="150" class="muted">            L106-L110 from_llm 默认关闭</text>
+
+  <line x1="388" y1="164" x2="682" y2="164" class="divider" />
+  <text x="388" y="184" class="label">区间与代入：</text>
+  <text x="388" y="204" class="muted">u_C 压低，∏ u_d 降至 0.208（&lt; 0.28）</text>
+  <text x="388" y="222" class="muted">触发上界否决早停，分差达 0.757</text>
+  <text x="388" y="242" class="muted">S(x) 随上界同步压低至否决区</text>
+  <text x="388" y="268" class="big">输出：上界 0.208 → Tier 3 受限</text>
+</svg>
