@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="760" height="350" />
+
+  <text x="20" y="26" class="muted">EVOLUTION / NM22 (8 × Ascend 910B4 64GB) Qwen4-35B-A3B-w4a8 三阶段启动调优</text>
+
+  <!-- Stage 0 -->
+  <rect x="20" y="48" width="218" height="278" class="box-dashed" />
+  <text x="32" y="70" class="label">Stage 0: DP8+EP 基线</text>
+  <text x="32" y="88" class="muted">2026-12-08 (PRAC-001/003)</text>
+  <line x1="32" y1="100" x2="226" y2="100" class="arrow-dashed" />
+  <text x="32" y="120" class="label">拓扑与路由</text>
+  <text x="32" y="138" class="muted">• TP=1, DP=8, EP=true</text>
+  <text x="32" y="156" class="muted">• Router threshold=0.3</text>
+  <text x="32" y="174" class="muted">• 存在跨卡 All-to-All 同步</text>
+  <line x1="32" y1="190" x2="226" y2="190" class="arrow-dashed" />
+  <text x="32" y="210" class="label">调度与显存</text>
+  <text x="32" y="228" class="muted">• max-model-len: 65536</text>
+  <text x="32" y="246" class="muted">• max-num-seqs: 16</text>
+  <text x="32" y="264" class="muted">• batched-tokens: 4096</text>
+  <text x="32" y="282" class="muted">• gpu-mem-util: 0.93</text>
+  <text x="32" y="308" class="muted">8K/512 峰值: 1000.09 tok/s</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="238" y1="186" x2="266" y2="186" class="arrow" />
+  <polyline points="260,182 266,186 260,190" class="arrow" />
+
+  <!-- Stage 1 -->
+  <rect x="268" y="48" width="220" height="278" class="box" />
+  <text x="280" y="70" class="label">Stage 1: 8×独立 TP1</text>
+  <text x="280" y="88" class="muted">2026-12-09 (PRAC-005..008)</text>
+  <line x1="280" y1="100" x2="476" y2="100" class="arrow-dashed" />
+  <text x="280" y="120" class="label">拓扑与路由</text>
+  <text x="280" y="138" class="muted">• 8×TP1 独立端口 (18011..18)</text>
+  <text x="280" y="156" class="muted">• 移除 DP8/EP 与 MC2 选项</text>
+  <text x="280" y="174" class="muted">• Router threshold=0.3, 600s</text>
+  <line x1="280" y1="190" x2="476" y2="190" class="arrow-dashed" />
+  <text x="280" y="210" class="label">调度与显存</text>
+  <text x="280" y="228" class="muted">• max-model-len: 131072</text>
+  <text x="280" y="246" class="muted">• max-num-seqs: 32</text>
+  <text x="280" y="264" class="muted">• batched-tokens: 8192</text>
+  <text x="280" y="282" class="muted">• gpu-mem-util: 0.90</text>
+  <text x="280" y="308" class="muted">8K/512 峰值: 2926.31 tok/s</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="488" y1="186" x2="516" y2="186" class="arrow" />
+  <polyline points="510,182 516,186 510,190" class="arrow" />
+
+  <!-- Stage 2 -->
+  <rect x="518" y="48" width="222" height="278" class="box" />
+  <text x="530" y="70" class="label">Stage 2: opt_v1 调优</text>
+  <text x="530" y="88" class="muted">2026-12-16 (perf-web run 48)</text>
+  <line x1="530" y1="100" x2="728" y2="100" class="arrow-dashed" />
+  <text x="530" y="120" class="label">NUMA 与路由强化</text>
+  <text x="530" y="138" class="muted">• cpuset-cpus/mems 绑核</text>
+  <text x="530" y="156" class="muted">• Router threshold=0.9, 3600s</text>
+  <text x="530" y="174" class="muted">• balance_abs=1e6, rel=1000</text>
+  <line x1="530" y1="190" x2="728" y2="190" class="arrow-dashed" />
+  <text x="530" y="210" class="label">调度与显存扩容</text>
+  <text x="530" y="228" class="muted">• max-model-len: 131072</text>
+  <text x="530" y="246" class="muted">• max-num-seqs: 64</text>
+  <text x="530" y="264" class="muted">• batched-tokens: 16384</text>
+  <text x="530" y="282" class="muted">• gpu-mem-util: 0.95</text>
+  <text x="530" y="308" class="muted">回放 C64: 1723.16 tok/s*</text>
+</svg>
