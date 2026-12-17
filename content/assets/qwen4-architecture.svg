@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="370" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">TOPOLOGY / Qwen4-35B-A3B 10×(3×GDN → 1×QSA) 混合架构与多流残差</text>
+
+  <!-- 左侧：输入与浅层条件记忆 -->
+  <rect x="20" y="50" width="168" height="216" class="box" />
+  <text x="32" y="72" class="label">1. 输入与浅层记忆</text>
+  <text x="32" y="96" class="muted">Embedding (Untied)</text>
+  <text x="32" y="114" class="muted">V=248,320, d=2048</text>
+  <line x1="32" y1="130" x2="176" y2="130" class="arrow-dashed" />
+  <text x="32" y="150" class="label">Engram (ple=1)</text>
+  <text x="32" y="170" class="muted">• 3-gram 哈希查表</text>
+  <text x="32" y="188" class="muted">• O(1) 静态记忆 (~20B)</text>
+  <line x1="32" y1="206" x2="176" y2="206" class="arrow-dashed" />
+  <text x="32" y="226" class="label">Hyper-Conn (hc=4)</text>
+  <text x="32" y="246" class="muted">X_l ∈ R^(4 × 2048)</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="188" y1="158" x2="216" y2="158" class="arrow" />
+  <polyline points="210,154 216,158 210,162" class="arrow" />
+
+  <!-- 中间：10 个周期块 (3×GDN + 1×QSA) -->
+  <rect x="218" y="50" width="286" height="216" class="box-dashed" />
+  <text x="230" y="72" class="label">2. 40 层周期骨干: 10 × (3×GDN → 1×QSA)</text>
+
+  <!-- GDN 子块 -->
+  <rect x="232" y="88" width="258" height="74" class="box" />
+  <text x="244" y="108" class="label">3× GDN 线性注意力 (共 30 层)</text>
+  <text x="244" y="128" class="muted">H_k=16, H_v=32, d=128, Delta Rule</text>
+  <text x="244" y="146" class="muted">固定 fp32 State: 60 MiB/req (O(L))</text>
+
+  <!-- 向下小箭头 GDN -> QSA -->
+  <line x1="361" y1="162" x2="361" y2="178" class="arrow" />
+  <polyline points="357,172 361,178 365,172" class="arrow" />
+
+  <!-- QSA 子块 -->
+  <rect x="232" y="180" width="258" height="74" class="box" />
+  <text x="244" y="200" class="label">1× QSA 全注意力 (共 10 层)</text>
+  <text x="244" y="220" class="muted">GQA 16:2 (d=256, Partial MRoPE 0.25)</text>
+  <text x="244" y="238" class="muted">Sparse Indexer 4:1 (4×压缩, budget≤2048)</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="504" y1="158" x2="532" y2="158" class="arrow" />
+  <polyline points="526,154 532,158 526,162" class="arrow" />
+
+  <!-- 右侧：40 层细粒度 MoE 与输出 -->
+  <rect x="534" y="50" width="166" height="216" class="box" />
+  <text x="546" y="72" class="label">3. MoE 与输出头</text>
+  <text x="546" y="96" class="label">SwiGLU MoE (40层)</text>
+  <text x="546" y="116" class="muted">• 256 路由选 8 (d=512)</text>
+  <text x="546" y="134" class="muted">• 1 共享专家 (d=512)</text>
+  <text x="546" y="152" class="muted">• 激活率 3.56% (1.15B)</text>
+  <line x1="546" y1="170" x2="688" y2="170" class="arrow-dashed" />
+  <text x="546" y="190" class="label">LM Head (Untied)</text>
+  <text x="546" y="210" class="muted">[2048, 248320] (0.51B)</text>
+  <text x="546" y="228" class="muted">+ 可选 MTP (+~2B)</text>
+
+  <!-- 底部汇总条 -->
+  <rect x="20" y="286" width="680" height="62" class="box" />
+  <text x="32" y="308" class="label">参数与计算边界汇总 (L1 核算)</text>
+  <text x="32" y="328" class="muted">主干总参 34.49B (Emb/Head 1.02B + GDN 0.92B + QSA 0.19B + MoE 32.36B) | 单步激活 ~3.0B (含 MoE 1.15B)</text>
+</svg>

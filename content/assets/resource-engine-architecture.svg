@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="380" />
+
+  <!-- 顶部标题 -->
+  <text x="24" y="26" class="muted">ARCHITECTURE / 设备无关资源原语与单引擎双端复用路径</text>
+
+  <!-- 1. 左侧：调用方与四组原语 -->
+  <rect x="24" y="48" width="188" height="274" class="box" />
+  <text x="36" y="70" class="label">1. 设备无关原语 (TS)</text>
+  <text x="36" y="90" class="muted">file:///abs/path</text>
+  <text x="36" y="106" class="muted">ssh://&lt;device&gt;/abs/path</text>
+
+  <line x1="36" y1="120" x2="200" y2="120" class="arrow-dashed" />
+  <text x="36" y="140" class="label">位置与生命周期</text>
+  <text x="36" y="156" class="muted">realize / ping / shutdown</text>
+
+  <text x="36" y="180" class="label">文件 (root + segments)</text>
+  <text x="36" y="196" class="muted">browse / list / read / write</text>
+  <text x="36" y="212" class="muted">stat / mkdir / rename / del</text>
+
+  <text x="36" y="236" class="label">进程与终端 (cwd)</text>
+  <text x="36" y="252" class="muted">exec / openPty / spawn</text>
+
+  <text x="36" y="276" class="label">持续监听 (Stream)</text>
+  <text x="36" y="292" class="muted">watch / watchDirFiles</text>
+  <text x="36" y="310" class="muted">统一错误码 11 种</text>
+
+  <!-- 1 -> 2 箭头 -->
+  <line x1="212" y1="185" x2="248" y2="185" class="arrow" />
+  <polyline points="242,181 248,185 242,189" class="arrow" />
+
+  <!-- 2. 中间：ResourceEngine 分流点 -->
+  <rect x="250" y="48" width="186" height="274" class="box" />
+  <text x="262" y="70" class="label">2. ResourceEngine</text>
+  <text x="262" y="88" class="muted">N-API + core::lib.rs</text>
+
+  <line x1="262" y1="102" x2="424" y2="102" class="arrow-dashed" />
+  <text x="262" y="122" class="label">Local (device = None)</text>
+  <text x="262" y="140" class="muted">• dispatch_sync (微秒级)</text>
+  <text x="262" y="156" class="muted">• dispatch (异步重活)</text>
+  <text x="262" y="172" class="muted">• open_stream (StreamHandle)</text>
+
+  <line x1="262" y1="190" x2="424" y2="190" class="arrow-dashed" />
+  <text x="262" y="210" class="label">Ssh (device = Some)</text>
+  <text x="262" y="228" class="muted">• SshHub 单飞建连与复用</text>
+  <text x="262" y="244" class="muted">• 按需 stdin 上传自举</text>
+  <text x="262" y="260" class="muted">• MuxClient 10B 帧头</text>
+  <text x="262" y="276" class="muted">• bincode 载荷 (≤32 MiB)</text>
+  <text x="262" y="294" class="muted">• 并发乱序 + Cancel 帧</text>
+
+  <!-- 2 -> 3 箭头 (Local 直达) -->
+  <line x1="436" y1="130" x2="490" y2="130" class="arrow" />
+  <polyline points="484,126 490,130 484,134" class="arrow" />
+  <text x="442" y="120" class="muted">直调</text>
+
+  <!-- 2 -> 3 箭头 (SSH 管道) -->
+  <line x1="436" y1="250" x2="490" y2="250" class="arrow" />
+  <polyline points="484,246 490,250 484,254" class="arrow" />
+  <text x="440" y="240" class="muted">ssh -T</text>
+
+  <!-- 3. 右上：同一份本机实现 (local/) -->
+  <rect x="492" y="48" width="204" height="142" class="box" />
+  <text x="504" y="70" class="label">3. 本机实现 local/</text>
+  <text x="504" y="90" class="muted">path_guard: 根内边界校验</text>
+  <text x="504" y="108" class="muted">files.rs: fs + mtime 乐观锁</text>
+  <text x="504" y="126" class="muted">process.rs: exec/PTY/spawn</text>
+  <text x="504" y="144" class="muted">watch.rs: notify 增量事件</text>
+  <text x="504" y="170" class="muted">(仅此一份系统调用代码)</text>
+
+  <!-- 3. 右下：远端 ursi-agent -->
+  <rect x="492" y="212" width="204" height="110" class="box-dashed" />
+  <text x="504" y="234" class="label">4. 远端 ursi-agent</text>
+  <text x="504" y="254" class="muted">agent/main.rs (23 行入口)</text>
+  <text x="504" y="272" class="muted">mux::serve_stdio 读帧解码</text>
+  <text x="504" y="290" class="muted">校验 AGENT_FINGERPRINT</text>
+  <text x="504" y="308" class="muted">无状态运行，断开即释放</text>
+
+  <!-- 远端复用本机实现箭头 4 -> 3 -->
+  <line x1="594" y1="212" x2="594" y2="190" class="arrow" />
+  <polyline points="590,196 594,190 598,196" class="arrow" />
+  <text x="602" y="205" class="muted">直接复用</text>
+
+  <!-- 底部总结 -->
+  <text x="24" y="356" class="muted">核心机制：同一套 Request/Response 与 local/ 实现同时服务本机直调与远端 stdio 代理</text>
+</svg>

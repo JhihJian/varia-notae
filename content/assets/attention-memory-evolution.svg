@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="350" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">EVOLUTION / 从标准 MHA 痛点出发的三条注意力演进路径</text>
+
+  <!-- 起点：MHA 痛点 -->
+  <rect x="20" y="106" width="176" height="140" class="box" />
+  <text x="32" y="128" class="label">标准 MHA 痛点</text>
+  <text x="32" y="150" class="muted">H_kv = H_q (1:1)</text>
+  <text x="32" y="170" class="muted">• KV 显存随 C×L 膨胀</text>
+  <text x="32" y="190" class="muted">• Decode 每步全量搬运</text>
+  <text x="32" y="210" class="muted">• 算术强度低 (带宽受限)</text>
+  <text x="32" y="230" class="muted">• 制约并发上限 C_kv</text>
+
+  <!-- 分叉连接线 -->
+  <line x1="196" y1="176" x2="226" y2="176" class="arrow" />
+  <line x1="226" y1="84" x2="226" y2="268" class="arrow" />
+  <!-- 上支箭头 -->
+  <line x1="226" y1="84" x2="256" y2="84" class="arrow" />
+  <polyline points="250,80 256,84 250,88" class="arrow" />
+  <!-- 中支箭头 -->
+  <line x1="226" y1="176" x2="256" y2="176" class="arrow" />
+  <polyline points="250,172 256,176 250,180" class="arrow" />
+  <!-- 下支箭头 -->
+  <line x1="226" y1="268" x2="256" y2="268" class="arrow" />
+  <polyline points="250,264 256,268 250,272" class="arrow" />
+
+  <!-- 路径一：KV 头共享压缩 -->
+  <rect x="258" y="48" width="248" height="72" class="box" />
+  <text x="270" y="68" class="label">路径 1: KV 头共享 (MQA → GQA)</text>
+  <text x="270" y="88" class="muted">多个 Q 头共享 1 组 KV 头 (如 8:1)</text>
+  <text x="270" y="106" class="muted">KV 显存与搬运按比例缩减至 1/r</text>
+
+  <!-- 路径二：稀疏筛选封顶 -->
+  <rect x="258" y="140" width="248" height="72" class="box" />
+  <text x="270" y="160" class="label">路径 2: 稀疏索引 (DSA / QSA)</text>
+  <text x="270" y="180" class="muted">无 V 压缩索引打分筛选 Top-K</text>
+  <text x="270" y="198" class="muted">主注意力读取封顶 budget ≤ 2048</text>
+
+  <!-- 路径三：定长状态压缩 -->
+  <rect x="258" y="232" width="248" height="72" class="box" />
+  <text x="270" y="252" class="label">路径 3: 定长状态 (Linear / GDN)</text>
+  <text x="270" y="272" class="muted">S_t ∈ R^(d_v×d_k) + α_t 遗忘 + β_t 覆写</text>
+  <text x="270" y="290" class="muted">O(1) 恒定状态显存 (60 MiB/req)</text>
+
+  <!-- 汇聚到右侧混合架构 -->
+  <line x1="506" y1="84" x2="530" y2="84" class="arrow" />
+  <line x1="506" y1="176" x2="530" y2="176" class="arrow" />
+  <line x1="506" y1="268" x2="530" y2="268" class="arrow" />
+  <line x1="530" y1="84" x2="530" y2="268" class="arrow" />
+  <line x1="530" y1="176" x2="554" y2="176" class="arrow" />
+  <polyline points="548,172 554,176 548,180" class="arrow" />
+
+  <!-- 右侧：现代混合落点 -->
+  <rect x="556" y="106" width="144" height="140" class="box-dashed" />
+  <text x="568" y="128" class="label">现代混合落点</text>
+  <text x="568" y="150" class="muted">Qwen3: GQA 8:1</text>
+  <text x="568" y="172" class="muted">DeepSeek-V3.2:</text>
+  <text x="568" y="188" class="muted">  DSA 稀疏筛选</text>
+  <text x="568" y="210" class="muted">Qwen4-35B-A3B:</text>
+  <text x="568" y="226" class="muted">  3:1 GDN + QSA</text>
+</svg>

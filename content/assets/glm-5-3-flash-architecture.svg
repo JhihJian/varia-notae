@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="356" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">ARCHITECTURE / GLM-5.3-Flash (glm5_next) 45层混合注意力与多模态骨干</text>
+
+  <!-- 左侧：原生多模态与 mHC -->
+  <rect x="20" y="50" width="176" height="218" class="box" />
+  <text x="32" y="72" class="label">1. 多模态与多流残差</text>
+  <text x="32" y="94" class="muted">文本: hidden_size=4096</text>
+  <text x="32" y="112" class="muted">词表: 154,880 | 1M 上下文</text>
+  <line x1="32" y1="130" x2="184" y2="130" class="arrow-dashed" />
+  <text x="32" y="150" class="label">Vision Encoder</text>
+  <text x="32" y="170" class="muted">24-block 视觉塔 +</text>
+  <text x="32" y="188" class="muted">Patch Merger → 4096 维</text>
+  <line x1="32" y1="206" x2="184" y2="206" class="arrow-dashed" />
+  <text x="32" y="226" class="label">mHC (hc_mult=4)</text>
+  <text x="32" y="244" class="muted">Sinkhorn 迭代 20 步</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="196" y1="159" x2="222" y2="159" class="arrow" />
+  <polyline points="216,155 222,159 216,163" class="arrow" />
+
+  <!-- 中间：45 层混合注意力骨干 -->
+  <rect x="224" y="50" width="276" height="218" class="box-dashed" />
+  <text x="236" y="72" class="label">2. 45 层文本骨干 (3×KDA → 1×MLA/DSA)</text>
+
+  <rect x="238" y="88" width="248" height="74" class="box" />
+  <text x="250" y="108" class="label">34 层 KDA (Kimi Delta Attention)</text>
+  <text x="250" y="128" class="muted">线性/递归状态缓存 (无全局 KV)</text>
+  <text x="250" y="146" class="muted">大幅压缩 1M 上下文显存基线</text>
+
+  <line x1="362" y1="162" x2="362" y2="178" class="arrow" />
+  <polyline points="358,172 362,178 366,172" class="arrow" />
+
+  <rect x="238" y="180" width="248" height="74" class="box" />
+  <text x="250" y="200" class="label">11 层 KPool-DSA / MLA</text>
+  <text x="250" y="220" class="muted">层索引 [3, 7, 11, ..., 43]</text>
+  <text x="250" y="238" class="muted">kv_lora_rank=512 + 4-tok 池选 2048</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="500" y1="159" x2="526" y2="159" class="arrow" />
+  <polyline points="520,155 526,159 520,163" class="arrow" />
+
+  <!-- 右侧：Dense + MoE FFN -->
+  <rect x="528" y="50" width="172" height="218" class="box" />
+  <text x="540" y="72" class="label">3. FFN 与 MoE 路由</text>
+  <text x="540" y="96" class="label">前 3 层: 稠密 FFN</text>
+  <text x="540" y="114" class="muted">first_k_dense_replace=3</text>
+  <line x1="540" y1="134" x2="688" y2="134" class="arrow-dashed" />
+  <text x="540" y="156" class="label">后 42 层: 细粒度 MoE</text>
+  <text x="540" y="176" class="muted">• 288 路由专家选 8</text>
+  <text x="540" y="194" class="muted">• 1 常驻共享专家</text>
+  <line x1="540" y1="214" x2="688" y2="214" class="arrow-dashed" />
+  <text x="540" y="234" class="muted">总参: ~320B</text>
+  <text x="540" y="252" class="muted">激活: ~18B / token</text>
+
+  <!-- 底部汇总 -->
+  <rect x="20" y="286" width="680" height="50" class="box" />
+  <text x="32" y="306" class="label">结构特点: KDA 线性状态 + MLA 低秩压缩 + KPool 稀疏索引</text>
+  <text x="32" y="324" class="muted">75.6% 线性层降低常驻显存，24.4% 稀疏潜注意力保底精确召回，mHC 4 路流维持深层稳定性</text>
+</svg>

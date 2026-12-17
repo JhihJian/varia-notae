@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="350" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">ARCHITECTURE / DeepSeek-V4 混合稀疏注意力、mHC 与 Engram 架构</text>
+
+  <!-- 左侧：输入、mHC 与 Engram -->
+  <rect x="20" y="50" width="180" height="214" class="box" />
+  <text x="32" y="72" class="label">1. 输入与记忆增强</text>
+  <text x="32" y="94" class="muted">Vocab: 129,280</text>
+  <text x="32" y="112" class="muted">Context: 1M (1,048,576)</text>
+  <line x1="32" y1="130" x2="188" y2="130" class="arrow-dashed" />
+  <text x="32" y="150" class="label">Engram 条件记忆</text>
+  <text x="32" y="170" class="muted">• O(1) 静态哈希查表</text>
+  <text x="32" y="188" class="muted">• 解耦事实回忆与计算</text>
+  <line x1="32" y1="206" x2="188" y2="206" class="arrow-dashed" />
+  <text x="32" y="226" class="label">mHC 多流残差</text>
+  <text x="32" y="244" class="muted">Sinkhorn 流形约束混合</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="200" y1="157" x2="226" y2="157" class="arrow" />
+  <polyline points="220,153 226,157 220,161" class="arrow" />
+
+  <!-- 中间：MLA + CSA / HCA 混合注意力 -->
+  <rect x="228" y="50" width="268" height="214" class="box-dashed" />
+  <text x="240" y="72" class="label">2. 混合注意力骨干 (MLA 底座)</text>
+
+  <rect x="242" y="88" width="240" height="74" class="box" />
+  <text x="254" y="108" class="label">CSA (Compressed Sparse Attn)</text>
+  <text x="254" y="128" class="muted">低压缩池 (m=4) 重叠窗口</text>
+  <text x="254" y="146" class="muted">+ Lightning Indexer 选 Top-k 块</text>
+
+  <line x1="362" y1="162" x2="362" y2="178" class="arrow" />
+  <polyline points="358,172 362,178 366,172" class="arrow" />
+
+  <rect x="242" y="180" width="240" height="70" class="box" />
+  <text x="254" y="200" class="label">HCA (Heavily Compressed Attn)</text>
+  <text x="254" y="220" class="muted">高压缩池 (m'=128) 非重叠窗口</text>
+  <text x="254" y="238" class="muted">全量压缩条目直算 (无索引器)</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="496" y1="157" x2="522" y2="157" class="arrow" />
+  <polyline points="516,153 522,157 516,161" class="arrow" />
+
+  <!-- 右侧：MoE 与原生量化 -->
+  <rect x="524" y="50" width="176" height="214" class="box" />
+  <text x="536" y="72" class="label">3. 细粒度 MoE 与精度</text>
+  <text x="536" y="96" class="muted">• 384+ 路由专家选 6</text>
+  <text x="536" y="114" class="muted">• 1 常驻共享专家</text>
+  <line x1="536" y1="134" x2="688" y2="134" class="arrow-dashed" />
+  <text x="536" y="156" class="label">原生混合精度</text>
+  <text x="536" y="176" class="muted">专家权重: FP4 / NVFP4</text>
+  <text x="536" y="194" class="muted">注意力/稠密: FP8</text>
+  <line x1="536" y1="212" x2="688" y2="212" class="arrow-dashed" />
+  <text x="536" y="232" class="muted">Pro: ~1.6T / 49B 激活</text>
+  <text x="536" y="250" class="muted">Flash: ~284B / 13B 激活</text>
+
+  <!-- 底部汇总 -->
+  <rect x="20" y="282" width="680" height="48" class="box" />
+  <text x="32" y="302" class="label">设计目标: 1M 长上下文与超大规模训练稳定性</text>
+  <text x="32" y="320" class="muted">滑动窗口引导层 → CSA/HCA 交替压缩KV算力 | mHC 抑制多流梯度发散 | Engram 剥离静态知识检索</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="350" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">METROLOGY / perf-web 受控流量特征、输出指标与三方互证闭环</text>
+
+  <!-- 左侧：输入流量特征 (5 维) -->
+  <rect x="20" y="48" width="206" height="206" class="box" />
+  <text x="32" y="70" class="label">1. 输入流量特征 (自变量)</text>
+  <text x="32" y="92" class="muted">• 上下文大小 (ISL / OSL)</text>
+  <text x="32" y="112" class="muted">• P/O 比例 (净输入 / 输出)</text>
+  <text x="32" y="132" class="muted">• KV Cache 命中率 (%)</text>
+  <text x="32" y="152" class="muted">• QPS 负载 (到达率/窗口)</text>
+  <text x="32" y="172" class="muted">• 服务并发与多 DP 负载</text>
+  <line x1="32" y1="190" x2="214" y2="190" class="arrow-dashed" />
+  <text x="32" y="210" class="muted">合成扫频: bench-limit (禁MTP)</text>
+  <text x="32" y="230" class="muted">轨迹重放: bench-replay</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="226" y1="150" x2="254" y2="150" class="arrow" />
+  <polyline points="248,146 254,150 248,154" class="arrow" />
+
+  <!-- 中间：被测服务与遥测对齐 -->
+  <rect x="256" y="48" width="202" height="206" class="box-dashed" />
+  <text x="268" y="70" class="label">2. 被测引擎与遥测对齐</text>
+  <text x="268" y="92" class="muted">固定 launch_profile 指纹</text>
+  <text x="268" y="110" class="muted">(TP/DP/EP, dtype, 调度)</text>
+  <line x1="268" y1="128" x2="446" y2="128" class="arrow-dashed" />
+  <text x="268" y="150" class="label">服务端 /metrics 互证</text>
+  <text x="268" y="170" class="muted">• kv_cache_usage_perc</text>
+  <text x="268" y="190" class="muted">• num_preemptions_total</text>
+  <text x="268" y="210" class="muted">• dp_running 队列均衡度</text>
+  <text x="268" y="230" class="muted">• MTP acceptance_rate</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="458" y1="150" x2="486" y2="150" class="arrow" />
+  <polyline points="480,146 486,150 480,154" class="arrow" />
+
+  <!-- 右侧：输出核心指标 (5 项) -->
+  <rect x="488" y="48" width="212" height="206" class="box" />
+  <text x="500" y="70" class="label">3. 输出性能指标 (因变量)</text>
+  <text x="500" y="92" class="muted">• TTFT (ms) : 首字响应延迟</text>
+  <text x="500" y="112" class="muted">• TPOT (ms) : 单步解码延迟</text>
+  <text x="500" y="132" class="muted">• E2E  (ms) : 端到端总耗时</text>
+  <line x1="500" y1="148" x2="688" y2="148" class="arrow-dashed" />
+  <text x="500" y="168" class="muted">• Output TPS (双切面)</text>
+  <text x="512" y="186" class="muted">系统每卡供给 vs 单流速率</text>
+  <text x="500" y="208" class="muted">• Input TPS (双切面)</text>
+  <text x="512" y="226" class="muted">扣缓存净算力 vs 含缓存总吞吐</text>
+
+  <!-- 向下汇聚箭头至底部决策框 -->
+  <line x1="357" y1="254" x2="357" y2="274" class="arrow" />
+  <polyline points="353,268 357,274 361,268" class="arrow" />
+  <line x1="594" y1="254" x2="594" y2="274" class="arrow-dashed" />
+  <polyline points="590,268 594,274 598,268" class="arrow-dashed" />
+
+  <!-- 底部：工程决策闭环 -->
+  <rect x="20" y="276" width="680" height="54" class="box" />
+  <text x="32" y="298" class="label">4. perf-web 工程决策输出</text>
+  <text x="32" y="318" class="muted">并发上限三要素 C_max = min(C_kv, C_slo, C_sched)  |  显存级 vs 路由级击穿归因  |  多轮预期 KV 命中达成率</text>
+</svg>

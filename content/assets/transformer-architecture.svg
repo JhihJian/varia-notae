@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356">
+  <style>
+    :root { --fg: #111111; --muted: #666666; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="356" />
+
+  <!-- 标题 -->
+  <text x="20" y="26" class="muted">ARCHITECTURE / Decoder-only Transformer 单层前向结构与注意力机制</text>
+
+  <!-- 左侧：输入与位置编码 -->
+  <rect x="20" y="88" width="154" height="170" class="box" />
+  <text x="32" y="110" class="label">1. 输入表征</text>
+  <text x="32" y="134" class="muted">Token IDs [B, L]</text>
+  <text x="32" y="156" class="muted">↓ Token Embedding</text>
+  <text x="32" y="178" class="muted">X ∈ R^(B × L × d)</text>
+  <line x1="32" y1="196" x2="162" y2="196" class="arrow-dashed" />
+  <text x="32" y="216" class="label">位置信息注入</text>
+  <text x="32" y="236" class="muted">Sinusoidal / RoPE</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <line x1="174" y1="173" x2="202" y2="173" class="arrow" />
+  <polyline points="196,169 202,173 196,177" class="arrow" />
+
+  <!-- 中间：N × Transformer Block -->
+  <rect x="204" y="48" width="316" height="250" class="box-dashed" />
+  <text x="216" y="70" class="label">2. N × Transformer Block (Pre-Norm)</text>
+
+  <!-- 子层 1: Attention -->
+  <rect x="220" y="84" width="284" height="82" class="box" />
+  <text x="232" y="104" class="label">Sublayer 1: 因果多头注意力 (MHA)</text>
+  <text x="232" y="124" class="muted">Q, K, V = X W_Q, X W_K, X W_V</text>
+  <text x="232" y="142" class="muted">Softmax((Q K^T / √d_k) + Mask) V</text>
+  <text x="232" y="158" class="muted">残差连接: X' = X + MHA(Norm(X))</text>
+
+  <!-- 向下箭头 Attention -> FFN -->
+  <line x1="362" y1="166" x2="362" y2="192" class="arrow" />
+  <polyline points="358,186 362,192 366,186" class="arrow" />
+
+  <!-- 子层 2: FFN -->
+  <rect x="220" y="194" width="284" height="88" class="box" />
+  <text x="232" y="214" class="label">Sublayer 2: 逐位置前馈网络 (FFN)</text>
+  <text x="232" y="234" class="muted">升维投影 → 非线性激活 (ReLU/SwiGLU)</text>
+  <text x="232" y="252" class="muted">→ 降维投影 (d → d_ffn → d)</text>
+  <text x="232" y="270" class="muted">残差连接: Y = X' + FFN(Norm(X'))</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="520" y1="173" x2="548" y2="173" class="arrow" />
+  <polyline points="542,169 548,173 542,177" class="arrow" />
+
+  <!-- 右侧：输出投影 -->
+  <rect x="550" y="88" width="150" height="170" class="box" />
+  <text x="562" y="110" class="label">3. 输出预测头</text>
+  <text x="562" y="134" class="muted">Final Norm(Y)</text>
+  <text x="562" y="156" class="muted">↓ LM Head</text>
+  <text x="562" y="178" class="muted">Logits ∈ R^(B × V)</text>
+  <line x1="562" y1="196" x2="688" y2="196" class="arrow-dashed" />
+  <text x="562" y="216" class="label">自回归采样</text>
+  <text x="562" y="236" class="muted">Softmax → Next Token</text>
+
+  <!-- 底部注解 -->
+  <text x="20" y="330" class="muted">复杂度特征: 序列并行训练 O(L²·d + L·d²) | 自回归推理引入因果掩码与 KV Cache</text>
+</svg>

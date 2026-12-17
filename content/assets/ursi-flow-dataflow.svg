@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320">
+  <style>
+    :root { --fg: #111111; --muted: #777777; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--fg); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="320" />
+
+  <text x="24" y="26" class="muted">DATAFLOW / 三层变量作用域与并行分支隔离</text>
+
+  <!-- 顶部：Run 全局状态 {var.*} -->
+  <rect x="24" y="48" width="672" height="52" class="box-dashed" />
+  <text x="38" y="70" class="label">Run 全局状态 {var.*}</text>
+  <text x="220" y="70" class="muted">仅允许元信息 variables 声明的键；贯穿整次运行，节点可覆盖但不可新增</text>
+  <text x="38" y="88" class="muted">并行分支若写入同一全局变量，submit 时直接拒绝并保持原快照</text>
+
+  <!-- 节点 A：普通前置节点 -->
+  <rect x="24" y="138" width="126" height="84" class="box" />
+  <text x="36" y="160" class="label">节点 A (Agent)</text>
+  <text x="36" y="180" class="muted">读 {var.*}</text>
+  <text x="36" y="198" class="muted">读 {input.*}</text>
+  <text x="36" y="214" class="muted">写 outcome + vars</text>
+
+  <!-- 边 A -> 并行 -->
+  <line x1="150" y1="180" x2="206" y2="180" class="arrow" />
+  <polyline points="200,176 206,180 200,184" class="arrow" />
+  <text x="155" y="170" class="muted">{input}</text>
+
+  <!-- 并行开始点 -->
+  <rect x="208" y="152" width="84" height="56" class="box" />
+  <text x="220" y="176" class="label">{{并行}}</text>
+  <text x="220" y="194" class="muted">复制快照</text>
+
+  <!-- 并行分支 1 -->
+  <path d="M 292 166 L 336 144" class="arrow" />
+  <polyline points="329,143 336,144 333,150" class="arrow" />
+  <rect x="338" y="118" width="144" height="54" class="box" />
+  <text x="350" y="138" class="label">分支 b1 (命令)</text>
+  <text x="350" y="158" class="muted">stdout 变量信封</text>
+
+  <!-- 并行分支 2 -->
+  <path d="M 292 194 L 336 216" class="arrow" />
+  <polyline points="333,210 336,216 329,217" class="arrow" />
+  <rect x="338" y="192" width="144" height="54" class="box" />
+  <text x="350" y="212" class="label">分支 b2 (命令)</text>
+  <text x="350" y="232" class="muted">stdout 变量信封</text>
+
+  <!-- 汇合节点 -->
+  <path d="M 482 145 L 538 168" class="arrow" />
+  <polyline points="534,162 538,168 531,170" class="arrow" />
+  <path d="M 482 219 L 538 194" class="arrow" />
+  <polyline points="531,192 538,194 534,200" class="arrow" />
+  <text x="488" y="142" class="muted">b1.*</text>
+  <text x="488" y="232" class="muted">b2.*</text>
+
+  <rect x="540" y="138" width="156" height="84" class="box" />
+  <text x="552" y="160" class="label">汇合节点 (命令)</text>
+  <text x="552" y="180" class="muted">stdin 显式读取:</text>
+  <text x="552" y="198" class="muted">{branch.b1.*}</text>
+  <text x="552" y="214" class="muted">{branch.b2.*}</text>
+
+  <!-- 底部说明：单跳与销毁 -->
+  <rect x="24" y="264" width="672" height="36" class="box-dashed" />
+  <text x="38" y="286" class="muted">单跳生命周期：{input.*} 仅对紧邻下一节点可见，离开即失效；{branch.*.*} 仅在汇合节点消费</text>
+
+  <!-- 垂直读写线：节点 A 与全局状态 -->
+  <path d="M 87 138 L 87 100" class="arrow-dashed" />
+  <polyline points="83,106 87,100 91,106" class="arrow-dashed" />
+
+  <!-- 垂直读写线：分支与全局状态 -->
+  <path d="M 410 118 L 410 100" class="arrow-dashed" />
+  <polyline points="406,106 410,100 414,106" class="arrow-dashed" />
+</svg>

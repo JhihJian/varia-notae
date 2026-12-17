@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <style>
+    :root { --fg: #111111; --muted: #777777; --line: #cccccc; --bg: #ffffff; --surface: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ededed; --muted: #888888; --line: #333333; --bg: #0a0a0a; --surface: #121212; }
+    }
+    rect.bg { fill: var(--bg); }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--fg); }
+    text.muted { fill: var(--muted); font-size: 11px; }
+    text.label { font-size: 12px; font-weight: 600; }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-dashed { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .arrow { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+    .arrow-dashed { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect class="bg" width="720" height="380" />
+
+  <text x="24" y="26" class="muted">STRUCTURE / FLOW.md 四段式结构与人机共读解析映射</text>
+
+  <!-- 左侧：FLOW.md 单一源文件 -->
+  <rect x="24" y="48" width="248" height="308" class="box" />
+  <text x="36" y="70" class="label">FLOW.md (单一源文件)</text>
+
+  <!-- 1. Frontmatter -->
+  <rect x="36" y="84" width="224" height="52" class="box" />
+  <text x="46" y="104" class="label">1. YAML Frontmatter</text>
+  <text x="46" y="122" class="muted">name / description / variables</text>
+
+  <!-- 2. Mermaid -->
+  <rect x="36" y="146" width="224" height="52" class="box" />
+  <text x="46" y="166" class="label">2. Mermaid flowchart TD</text>
+  <text x="46" y="184" class="muted">节点拓扑 / 并行 / 结果边</text>
+
+  <!-- 3. 二级标题动作区 -->
+  <rect x="36" y="208" width="224" height="66" class="box" />
+  <text x="46" y="228" class="label">3. 二级标题动作区 (## 节点名)</text>
+  <text x="46" y="246" class="muted">唯一动作代码块 (Agent/命令/confirm)</text>
+  <text x="46" y="264" class="muted">散落注释文字 [不进入提示词]</text>
+
+  <!-- 4. 三级标题结果与变量表 -->
+  <rect x="36" y="284" width="224" height="58" class="box" />
+  <text x="46" y="304" class="label">4. 三级标题结果 (### 结果名)</text>
+  <text x="46" y="322" class="muted">选边说明 + 下一跳变量表</text>
+
+  <!-- 右侧上：人类读者与可视化 -->
+  <rect x="336" y="48" width="360" height="84" class="box-dashed" />
+  <text x="350" y="70" class="label">人类共读视图 (文档与评审)</text>
+  <text x="350" y="92" class="muted">• 渲染流程图、阅读目的与散落注释</text>
+  <text x="350" y="112" class="muted">• 遇到 confirm 节点时直接做人工选边决策</text>
+
+  <!-- 右侧中：Core 解析器与校验引擎 -->
+  <rect x="336" y="150" width="360" height="106" class="box" />
+  <text x="350" y="172" class="label">解释器与状态机 (parseFlow / core)</text>
+  <text x="350" y="194" class="muted">• 校验全局变量白名单与默认 JSON 值</text>
+  <text x="350" y="214" class="muted">• 构建有向图，核对标题与节点一一对应</text>
+  <text x="350" y="234" class="muted">• 强制校对 submit 的 outcome 与 variables</text>
+
+  <!-- 右侧下：Agent 节点运行时提示词 -->
+  <rect x="336" y="274" width="360" height="82" class="box" />
+  <text x="350" y="296" class="label">Agent 运行时提示词 (严格隔离装配)</text>
+  <text x="350" y="318" class="muted">• 仅包含：动作块 + 结果说明 + 提交指令</text>
+  <text x="350" y="338" class="muted">• 排除：Mermaid 图源码、元信息与散落正文</text>
+
+  <!-- 连线：1. Frontmatter -> 引擎 & 人类 -->
+  <path d="M 260 110 L 300 110 L 300 176 L 336 176" class="arrow" />
+  <polyline points="330,172 336,176 330,180" class="arrow" />
+
+  <path d="M 260 96 L 308 96 L 308 78 L 336 78" class="arrow-dashed" />
+  <polyline points="330,74 336,78 330,82" class="arrow-dashed" />
+
+  <!-- 连线：2. Mermaid -> 引擎 & 人类 -->
+  <path d="M 260 172 L 292 172 L 292 204 L 336 204" class="arrow" />
+  <polyline points="330,200 336,204 330,208" class="arrow" />
+
+  <path d="M 260 158 L 318 158 L 318 106 L 336 106" class="arrow-dashed" />
+  <polyline points="330,102 336,106 330,110" class="arrow-dashed" />
+
+  <!-- 连线：3. 动作区 -> Agent 提示词 -->
+  <path d="M 260 241 L 300 241 L 300 302 L 336 302" class="arrow" />
+  <polyline points="330,298 336,302 330,306" class="arrow" />
+
+  <!-- 连线：4. 三级标题 -> 引擎 & Agent 提示词 -->
+  <path d="M 260 304 L 282 304 L 282 232 L 336 232" class="arrow" />
+  <polyline points="330,228 336,232 330,236" class="arrow" />
+
+  <path d="M 260 326 L 336 326" class="arrow" />
+  <polyline points="330,322 336,326 330,330" class="arrow" />
+</svg>
